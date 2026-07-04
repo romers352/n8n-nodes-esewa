@@ -1,0 +1,60 @@
+{
+  "name": "n8n-nodes-esewa",
+  "version": "1.1.31",
+  "description": "Production-ready n8n community node for the official eSewa ePay API",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/nodes/Esewa/Esewa.node.js",
+  "types": "dist/nodes/Esewa/Esewa.node.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "n8n",
+    "n8n-community-node",
+    "esewa",
+    "epay",
+    "payments",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "n8n": {
+    "credentials": [
+      "dist/credentials/EsewaApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Esewa/Esewa.node.js"
+    ]
+  },
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.json && npm run copy:assets",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "copy:assets": "node -e \"const fs=require('fs'); const path=require('path'); const source=path.join('nodes','Esewa','icon.png'); const target=path.join('dist','nodes','Esewa','icon.png'); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.copyFileSync(source, target);\"",
+    "prepack": "npm run build",
+    "lint": "eslint . --ext .ts,.js",
+    "lint:fix": "eslint . --ext .ts,.js --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "peerDependencies": {
+    "n8n-core": "^1.0.0",
+    "n8n-workflow": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "@typescript-eslint/eslint-plugin": "^8.18.1",
+    "@typescript-eslint/parser": "^8.18.1",
+    "eslint": "^9.17.0",
+    "eslint-config-prettier": "^10.0.1",
+    "n8n-core": "^1.0.0",
+    "n8n-workflow": "^1.0.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
